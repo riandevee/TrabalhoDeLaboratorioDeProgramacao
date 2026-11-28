@@ -3,18 +3,19 @@
 #include <stdlib.h>
 #include <string.h>
 #include "hash.h"
+#include "tela.h"
 
 int main(int argc, char *argv[])
 {
     SDL_Event evento;
-    int i, n, rodando = 1;
+    ttabela *tabela;
+    int n, rodando = 1;
 
-    SDL_Init(SDL_INIT_VIDEO);
-    SDL_CreateWindowAndRenderer("Trabalho 2 - Tabela Hash", 1000, 620, 0, &janela, &render);
-    SDL_SetRenderScale(render, 2, 2);
+    tabela = criar_tabela();
+    if (tabela == NULL)
+        return 1;
 
-    for (i = 0; i < M; i++)
-        tabela[i] = NULL;
+    iniciar_tela();
 
     while (rodando == 1) {
         while (SDL_PollEvent(&evento)) {
@@ -23,26 +24,26 @@ int main(int argc, char *argv[])
 
             if (evento.type == SDL_EVENT_KEY_DOWN) {
                 n = strlen(digitado);
-                if (evento.key.key >= SDLK_0 && evento.key.key <= SDLK_9 && n < 3) {
+                if (evento.key.key >= SDLK_0 && evento.key.key <= SDLK_9 && n < 4) {
                     digitado[n] = '0' + (evento.key.key - SDLK_0);
                     digitado[n + 1] = '\0';
                 }
-                if (evento.key.key >= SDLK_KP_1 && evento.key.key <= SDLK_KP_9 && n < 3) {
+                if (evento.key.key >= SDLK_KP_1 && evento.key.key <= SDLK_KP_9 && n < 4) {
                     digitado[n] = '1' + (evento.key.key - SDLK_KP_1);
                     digitado[n + 1] = '\0';
                 }
-                if (evento.key.key == SDLK_KP_0 && n < 3) {
+                if (evento.key.key == SDLK_KP_0 && n < 4) {
                     digitado[n] = '0';
                     digitado[n + 1] = '\0';
                 }
                 if (evento.key.key == SDLK_BACKSPACE && n > 0)
                     digitado[n - 1] = '\0';
                 if (evento.key.key == SDLK_I && n > 0) {
-                    inserir(atoi(digitado));
+                    animar_insercao(tabela, atoi(digitado));
                     digitado[0] = '\0';
                 }
                 if (evento.key.key == SDLK_R && n > 0) {
-                    remover(atoi(digitado));
+                    animar_remocao(tabela, atoi(digitado));
                     digitado[0] = '\0';
                 }
                 if (evento.key.key == SDLK_P)
@@ -51,14 +52,11 @@ int main(int argc, char *argv[])
                     rodando = 0;
             }
         }
-        desenhar();
+        desenhar(tabela);
         SDL_Delay(16);
     }
 
-    liberar_tabela();
-
-    SDL_DestroyRenderer(render);
-    SDL_DestroyWindow(janela);
-    SDL_Quit();
+    liberar_tabela(tabela);
+    fechar_tela();
     return 0;
 }

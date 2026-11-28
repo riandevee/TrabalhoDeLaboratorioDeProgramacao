@@ -1,9 +1,7 @@
 #ifndef HASH_H
 #define HASH_H
 
-#include <SDL3/SDL.h>
-
-#define M 7
+#define TAM 8
 
 typedef struct no {
     int dado;
@@ -12,16 +10,19 @@ typedef struct no {
 
 typedef tno *tlista;
 
-extern tlista tabela[M];
-extern SDL_Window *janela;
-extern SDL_Renderer *render;
-extern char digitado[10];
-extern int tirar_print;
+typedef struct {
+    tlista H[TAM];
+} ttabela;
 
-int hash(int chave);
-void desenhar();
-void inserir(int chave);
-void remover(int chave);
-void liberar_tabela();
+int f(int x);
+tlista inserir_inicio(tlista L, int v);
+tlista remover_valor(tlista L, int v);
+int posicao(tlista L, int v);
+
+ttabela *criar_tabela();
+int buscar(ttabela *t, int chave);
+int inserir(ttabela *t, int chave);
+int remover(ttabela *t, int chave);
+void liberar_tabela(ttabela *t);
 
 #endif

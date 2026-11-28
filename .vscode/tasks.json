@@ -9,6 +9,7 @@
                 "-g",
                 "${workspaceFolder}\\src\\main.c",
                 "${workspaceFolder}\\src\\hash.c",
+                "${workspaceFolder}\\src\\tela.c",
                 "-o",
                 "${workspaceFolder}\\tabela_hash.exe",
                 "-I",
