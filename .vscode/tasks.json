@@ -1,0 +1,33 @@
+{
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: gcc.exe build active file",
+            "command": "C:\\Users\\Notebook\\Documents\\compilador\\mingw64\\bin\\gcc.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "${workspaceFolder}\\src\\main.c",
+                "${workspaceFolder}\\src\\hash.c",
+                "-o",
+                "${workspaceFolder}\\tabela_hash.exe",
+                "-I",
+                "C:\\Users\\Notebook\\Documents\\SDL_libs\\SDL3-3.2.20\\include",
+                "-L",
+                "C:\\Users\\Notebook\\Documents\\SDL_libs\\SDL3-3.2.20\\lib\\x64",
+                "-lSDL3"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ],
+    "version": "2.0.0"
+}
