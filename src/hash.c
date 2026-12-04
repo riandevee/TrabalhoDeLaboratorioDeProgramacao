@@ -14,7 +14,7 @@ tlista inserir_inicio(tlista L, int v)
         return L;
     novo->dado = v;
     novo->prox = L;
-    return novo;
+    return novo; // O(1)
 }
 
 tlista remover_valor(tlista L, int v)

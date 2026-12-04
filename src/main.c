@@ -46,8 +46,6 @@ int main(int argc, char *argv[])
                     animar_remocao(tabela, atoi(digitado));
                     digitado[0] = '\0';
                 }
-                if (evento.key.key == SDLK_P)
-                    tirar_print = 1;
                 if (evento.key.key == SDLK_ESCAPE)
                     rodando = 0;
             }

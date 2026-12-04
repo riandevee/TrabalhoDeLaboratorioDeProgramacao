@@ -21,7 +21,7 @@ gcc -g src/main.c src/hash.c src/tela.c -o tabela_hash.exe -I C:/Users/Notebook/
 
 O `SDL3.dll` precisa estar na mesma pasta do `tabela_hash.exe`.
 
-O relatório está em `Relatorio_T2_TabelaHash.pdf`.
+O relatório está em `RelatorioT2TabelaHash.pdf`.
 
 ## Usar
 

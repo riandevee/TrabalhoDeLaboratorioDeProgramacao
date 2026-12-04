@@ -4,7 +4,6 @@
 #include "hash.h"
 
 extern char digitado[10];
-extern int tirar_print;
 
 void iniciar_tela();
 void desenhar(ttabela *t);

@@ -13,8 +13,6 @@ int novo_valor;
 float novo_y;
 char frase[100] = "Digite um numero e aperte I ou R";
 char digitado[10] = "";
-int tirar_print = 0;
-int numero_print = 0;
 
 void iniciar_tela()
 {
@@ -113,16 +111,7 @@ void desenhar(ttabela *t)
     SDL_SetRenderDrawColor(render, 255, 255, 0, 255);
     SDL_RenderDebugText(render, 10, 278, frase);
     SDL_SetRenderDrawColor(render, 150, 150, 150, 255);
-    SDL_RenderDebugText(render, 10, 296, "I = inserir  R = remover  P = print  ESC = sair");
-
-    if (tirar_print == 1) {
-        SDL_Surface *imagem = SDL_RenderReadPixels(render, NULL);
-        numero_print++;
-        sprintf(s, "print%d.bmp", numero_print);
-        SDL_SaveBMP(imagem, s);
-        SDL_DestroySurface(imagem);
-        tirar_print = 0;
-    }
+    SDL_RenderDebugText(render, 10, 296, "I = inserir  R = remover  ESC = sair");
 
     SDL_RenderPresent(render);
 }
