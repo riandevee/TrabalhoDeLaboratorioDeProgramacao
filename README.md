@@ -27,5 +27,4 @@ O relatório está em `RelatorioT2TabelaHash.pdf`.
 
 - digitar um número (até 4 dígitos, ex.: 1055)
 - `I` insere, `R` remove
-- `P` salva um print da tela
 - `ESC` sai
